@@ -2,6 +2,7 @@
 -- splitting the pipe-separated genres column from raw_movies
 -- e.g. "Action|Comedy" -> two separate rows: "Action" and "Comedy"
 
+DELETE FROM genres;  -- clear before reload, prevents duplicate accumulation
 WITH RECURSIVE split(movie_id, genre, rest) AS (
     SELECT movieId, '', genres || '|'
     FROM raw_movies
